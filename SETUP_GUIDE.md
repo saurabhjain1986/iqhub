@@ -30,7 +30,7 @@ Choose whichever option is easiest for you:
 - **Option B (Using Git):**
   Open a terminal/command prompt and run:
   ```bash
-  git clone <YOUR_GITHUB_REPO_URL>
+  git clone https://github.com/saurabhjain1986/iqhub.git
   cd iqhub
   ```
 
@@ -80,7 +80,7 @@ Log out and log back in once so your user can run Docker without `sudo`.
 
 ### Step 2 — Download iQHub & Configure Settings
 ```bash
-git clone <YOUR_GITHUB_REPO_URL>
+git clone https://github.com/saurabhjain1986/iqhub.git
 cd iqhub
 cp .env.example .env
 ```
