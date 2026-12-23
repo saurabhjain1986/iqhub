@@ -1,0 +1,31 @@
+# Simple single-container Docker setup for iQHub.
+# Run with:   docker compose up -d --build
+# Open app:   http://localhost:4100
+services:
+  iqhub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: iqhub
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4100}:4100"
+    environment:
+      PORT: "4100"
+      # Set a permanent 64-character hex secret in .env before hosting on a shared server
+      IQHUB_MASTER_KEY: ${IQHUB_MASTER_KEY:-}
+      IQHUB_PUBLIC_URL: ${IQHUB_PUBLIC_URL:-http://localhost:4100}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:4100}
+      # Keep "false" for http://localhost or plain HTTP internal servers; set "true" when behind HTTPS
+      IQHUB_COOKIE_SECURE: ${IQHUB_COOKIE_SECURE:-false}
+      # Set to "0" on public internet servers if you want to block scanning private/localhost IPs
+      IQHUB_ALLOW_LOCAL_TARGETS: ${IQHUB_ALLOW_LOCAL_TARGETS:-1}
+      SNYK_WEBHOOK_SECRET: ${SNYK_WEBHOOK_SECRET:-}
+    volumes:
+      # Persists your database, encryption key, baselines, screenshots, and reports
+      - iqhub_data:/app/data
+    # Chromium runs smoothly with extra shared memory
+    shm_size: "1gb"
+
+volumes:
+  iqhub_data:

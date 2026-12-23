@@ -1,0 +1,16 @@
+{
+  "name": "iqhub",
+  "private": true,
+  "version": "1.0.0",
+  "description": "iQHub — Multi-team SaaS QA Automation Platform (Content, Visual, Tag Audit, Accessibility & Security)",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "pnpm --filter @iqhub/api dev",
+    "dev:web": "pnpm --filter @iqhub/web dev",
+    "build": "pnpm --filter @iqhub/api build && pnpm --filter @iqhub/web build",
+    "start": "pnpm --filter @iqhub/api start"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

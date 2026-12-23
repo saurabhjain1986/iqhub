@@ -1,0 +1,12 @@
+node_modules
+apps/*/node_modules
+apps/*/dist
+data
+.git
+.gitignore
+.env
+.env.*
+*.log
+README.md
+SETUP_GUIDE.md
+docker-compose*.yml
